@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>منوی آنلاین - کافه پلاس</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brown:#673807;
+      --dark:#3b2a20;
+      --card:rgba(255,255,255,0.2);
+      --accent:#c8875a;
+      --bg:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80');
+    }
+    body.dark{
+      --brown:#673807;
+      --dark:#1c1919;
+      --card:rgba(248, 244, 244, 0.4);
+      --accent:#ffb47b;
+      --bg:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80');
+      background-color:#1a1a1a;
+      color:#673807;
+    }
+    *{box-sizing:border-box;transition:background .4s,color .4s}
+    body{
+      margin:0;
+      background:var(--bg) no-repeat center center/cover;
+      color:var(--dark);
+      padding:30px 18px;
+      backdrop-filter: blur(6px);
+      min-height:100vh;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+    }
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      background:rgba(255,255,255,0.25);
+      border-radius:20px;
+      box-shadow:0 8px 40px rgba(0,0,0,0.25);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(14px);
+      animation: fadeIn 1.2s ease;
+    }
+    header{
+      padding:28px 30px;
+      display:flex;
+      gap:20px;
+      align-items:center;
+      animation: slideDown 1s ease;
+      position:relative;
+    }
+    .theme-toggle{
+      position:absolute;
+      left:20px;
+      top:30px;
+      background:rgba(255,255,255,0.5);
+      border:none;
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      backdrop-filter:blur(6px);
+      font-size:16px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      transition:all .3s ease;
+    }
+    .theme-toggle:hover{background:rgba(255,255,255,0.7);transform:scale(1.05)}
+    body.dark .theme-toggle{background:rgba(0,0,0,0.5);color:#fff}
+
+    .logo{
+      width:96px;height:96px;border-radius:16px;overflow:hidden;flex:0 0 96px;background:#fff;display:flex;align-items:center;justify-content:center;border:3px solid rgba(0,0,0,0.05);transition:transform .3s ease;
+      font-size:44px;
+    }
+    .logo:hover{transform:scale(1.08)}
+    .title{flex:1;}
+    h1{margin:0;font-size:38px;color:var(--dark)}
+    .subtitle{margin-top:6px;color:var(--brown);font-weight:600}
+    .meta{font-size:14px;color:#422f26;margin-top:6px}
+    body.dark .meta{color:#ccc}
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+      padding:26px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:18px;
+      padding:18px 16px;
+      min-height:360px;
+      backdrop-filter:blur(8px);
+      box-shadow:0 4px 16px rgba(0,0,0,0.15);
+      border:1px solid rgba(255,255,255,0.3);
+      transform:translateY(20px);
+      opacity:0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .card:nth-child(1){animation-delay:.2s}
+    .card:nth-child(2){animation-delay:.35s}
+    .card:nth-child(3){animation-delay:.5s}
+    .card:nth-child(4){animation-delay:.65s}
+    .card:nth-child(5){animation-delay:.8s}
+    .card:nth-child(6){animation-delay:.95s}
+
+    .card h3{
+      margin:4px 0 14px 0;font-size:22px;color:var(--dark);text-align:center;font-weight:700
+    }
+    .item{padding:8px 6px;border-bottom:1px dashed rgba(74,50,38,0.08);font-size:15px;transition:all .3s ease;border-radius:6px}
+    .item:hover{background:rgba(255,255,255,0.35);transform:scale(1.02)}
+    .item:last-child{border-bottom:none}
+
+    footer{
+      background:rgba(255,255,255,0.25);
+      padding:18px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(10px);
+      animation: fadeIn 1.2s ease 1.4s forwards;opacity:0;
+    }
+    .contacts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .contact{display:flex;gap:10px;align-items:center;padding:8px 14px;background:rgba(255,255,255,0.35);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 2px 6px rgba(0,0,0,0.08);transition:all .3s ease}
+    .contact:hover{transform:translateY(-3px);background:rgba(255,255,255,0.5)}
+    .contact a{color:var(--dark);text-decoration:none;font-weight:600;font-family:'Vazirmatn',Tahoma,sans-serif}
+    .contact i{color:var(--accent);font-size:18px;transition:transform .3s ease}
+    .contact:hover i{transform:scale(1.2)}
+
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideDown{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeUp{to{transform:translateY(0);opacity:1}}
+
+    @media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){.cards{grid-template-columns:1fr}.logo{width:72px;height:72px}h1{font-size:26px}.card{min-height:auto}footer{flex-direction:column;align-items:flex-start}}
+  .logo img{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-adjust"></i> تغییر حالت
+      </button>
+      <div class="logo">
+        <img src="1234.jpg" alt="coffee plus logo">
+      </div>
+      <div class="title">
+        <h1>Coffee Plus </h1>
+        <div class="subtitle">            فضا و طعم خاص</div>
+        <div class="meta">آدرس: تالش لیسار جنب کلینیک دندانپزشکی دکتر اردلان / کافه پلاس</div>
+      </div>
+    </header>
+
+    <div class="cards">
+      <section class="card">
+        <h3>☕ کافی</h3>
+        <div class="item">اسپرسو سینگل</div>
+        <div class="item">دبل اسپرسو</div>
+        <div class="item">ماکیاتو</div>
+        <div class="item">لته</div>
+        <div class="item">آمریکانو</div>
+        <div class="item">کاپوچینو</div>
+        <div class="item">کارامل ماکیاتو</div>
+      </section>
+
+      <section class="card">
+        <h3>🥤 شیک</h3>
+        <div class="item">شیک شکلات</div>
+        <div class="item">شیک نوتلا</div>
+        <div class="item">شیک موز نوتلا</div>
+        <div class="item">شیک وانیل</div>
+        <div class="item">شیک زعفرانی</div>
+        <div class="item">شیک معجون</div>
+        <div class="item">شیک دارک</div>
+      </section>
+
+      <section class="card">
+        <h3>🍵 دمنوش</h3>
+        <div class="item">چای سبز</div>
+        <div class="item">گل گاوزبان</div>
+        <div class="item">بابونه</div>
+        <div class="item">چای دارچین</div>
+        <div class="item">چای ترش</div>
+        <div class="item">دمنوش ترکیبی</div>
+      </section>
+
+      <section class="card">
+        <h3>🍹 آبمیوه روز</h3>
+        <div class="item">شیرموز</div>
+        <div class="item">شیرموز بستنی</div>
+        <div class="item">آب هویج</div>
+        <div class="item">آب هویج بستنی</div>
+        <div class="item">آب طالبی بستنی</div>
+      </section>
+
+      <section class="card">
+        <h3>🍔 غذا</h3>
+        <div class="item">املت</div>
+        <div class="item">سوسیس تخم مرغ</div>
+        <div class="item">فلافل</div>
+        <div class="item">سیب زمینی سرخ کرده</div>
+      </section>
+
+      <section class="card">
+        <h3>🍨 بستنی اسکوپی</h3>
+        <div class="item">زعفرانی</div>
+        <div class="item">معجون</div>
+        <div class="item">توت فرنگی</div>
+        <div class="item">شکلاتی</div>
+        <div class="item">دارک</div>
+        <div class="item">وانیلی</div>
+        <div class="item">موز</div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="contacts">
+        <div class="contact">
+          <i class="fab fa-whatsapp"></i>
+          <a href="https://wa.me/989360920600" target="_blank">واتساپ: 09360920600</a>
+        </div>
+        <div class="contact">
+          <i class="fab fa-instagram"></i>
+          <a href="https://instagram.com/cafeplus.lux" target="_blank">اینستاگرام: @cafeplus.lux</a>
+        </div>
+        <div class="contact">
+          <i class="fas fa-map-marker-alt"></i>
+          <a href="https://maps.app.goo.gl/dzqtiTHgvf7GqM8x9" target="_blank">موقعیت مغازه</a>
+        </div>
+      </div>
+      <div class="meta">طراح  |شاهین بخشی</div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleTheme(){
+      document.body.classList.toggle('dark');
+    }
+  </script>
+</body>
+</html>
